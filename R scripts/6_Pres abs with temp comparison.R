@@ -19,7 +19,6 @@ library(ggpmisc)
 ## Paths below follow the original project folder layout ("Ch 1/..."); point them at your data
 
 #################### Occurence data manipulation----
-rm(list = ls())
 occurrence <- read.csv("Ch 1/data for stan/occurrence.new.csv")
 spptable <- read.csv('Ch 1/data for stan/spptable.new.csv')
 spptable <- spptable[,c(1:2)]
@@ -253,7 +252,6 @@ save.image('Ch 1/saved models/distribution modeling comparison.RData', compress=
 
 ## Abundance data manipulation----
 ## read in data
-rm(list = ls())
 abundance <- read.csv("Ch 1/data for stan/abundance.new.csv")
 spptable <- read.csv('Ch 1/data for stan/spptable.new.csv')
 spptable <- spptable[,c(1:2)]
@@ -524,7 +522,6 @@ wilcox.test(comparison$opt_swb_temp, comparison$opt_swb)
 save.image('Ch 1/saved models/abundance modeling comparison.RData', compress=T)
 
 ### Growth models----
-rm(list = ls())
 load("Ch 1/saved models/growth loop_temp.RData")
 ## for trying out different distributions
 i=1

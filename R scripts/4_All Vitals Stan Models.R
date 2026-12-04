@@ -19,9 +19,8 @@ mod.path <- "Stan Models/"
 save.path <- "Stan Models/Saved Models/"
 
 #################### Occurence data manipulation----
-rm(list = ls())
-occurrence <- read.csv(paste0(data.path, "occurrence.new.csv"))
-spptable <- read.csv(paste0(data.path, 'spptable.new.csv'))
+occurrence <- read.csv(paste0(data.path, "occurrence.csv"))
+spptable <- read.csv(paste0(data.path, 'spptable.csv'))
 spptable <- spptable[,c(1:2)]
 names(spptable)[2] <- "gensp"
 spptable$gensp <- as.character(spptable$gensp)
@@ -231,9 +230,8 @@ save.image(paste0(save.path, 'distribution modeling swb.RData'), compress=T)
 
 ## Abundance data manipulation----
 ## read in data
-rm(list = ls())
-abundance <- read.csv(paste0(data.path, "abundance.new.csv"))
-spptable <- read.csv(paste0(data.path, 'spptable.new.csv'))
+abundance <- read.csv(paste0(data.path, "abundance.csv"))
+spptable <- read.csv(paste0(data.path, 'spptable.csv'))
 spptable <- spptable[,c(1:2)]
 names(spptable)[2] <- "gensp"
 spptable$gensp <- as.character(spptable$gensp)
@@ -533,9 +531,8 @@ save.image(paste0(save.path, "abundance loop_temp.RData"))
 
 ## Growth data manipulation----
 # *Clear workspace to start 
-rm(list = ls())
 # read in data
-spptable <- na.omit(read.csv(paste0(data.path, 'spptable.new.csv'))[,c(1,4)])
+spptable <- na.omit(read.csv(paste0(data.path, 'spptable.csv'))[,c(1,4)])
 names(spptable)[2] <- "gensp"
 spptable$gensp <- as.character(spptable$gensp)
 maxminopt <- read.csv(paste0(data.path, 'distromaxminopt_swb.csv'))
@@ -546,7 +543,7 @@ theta <- merge(theta, spptable, by="gensp")
 theta <- theta[order(theta$seq),]
 swb_axes_p <- read.csv(paste0(data.path, 'swb_axes_p.csv'))
 swb_axes_p <- merge(swb_axes_p, spptable, by="gensp")
-trees <- read.csv(paste0(data.path, 'trees.new.csv'))
+trees <- read.csv(paste0(data.path, 'trees.csv'))
 
 tableinfo <- read.csv(paste0(data.path, 'tableinfo.csv'))
 
@@ -905,9 +902,8 @@ save.image(paste0(save.path, "growth loop_temp.RData"))
 
 ## Survival data manipulation----
 # *Clear workspace to start 
-rm(list = ls())
 # read in data
-spptable <- na.omit(read.csv(paste0(data.path, 'spptable.new.csv'))[,c(1,5)])
+spptable <- na.omit(read.csv(paste0(data.path, 'spptable.csv'))[,c(1,5)])
 names(spptable)[2] <- "gensp"
 spptable$gensp <- as.character(spptable$gensp)
 maxminopt <- read.csv(paste0(data.path, 'distromaxminopt_swb.csv'))
@@ -919,7 +915,7 @@ theta <- theta[order(theta$seq),]
 swb_axes_p <- read.csv(paste0(data.path, 'swb_axes_p.csv'))
 swb_axes_p <- merge(swb_axes_p, spptable, by="gensp")
 growswbs <- read.csv(paste0(data.path, 'growswbs_temp.csv'))
-surv <- read.csv(paste0(data.path, 'surv.new.csv'))
+surv <- read.csv(paste0(data.path, 'surv.csv'))
 tableinfo <- read.csv(paste0(data.path, 'tableinfo.csv'))
 
 surv <- droplevels(subset(surv, gensp%in%spptable$gensp))
@@ -932,7 +928,7 @@ tableinfo_surv <- dplyr::group_by(surv, gensp) %>%
   dplyr::summarize(ntrees_s = length(unique(tree.uniqueID)),
             nplots_s = length(unique(plot.uniqueID)))
 tableinfo <- merge(tableinfo, tableinfo_surv, by="gensp", all=T)
-write.csv(tableinfo, paste0(data.path, 'tableinfo.csv', row.names = F))
+write.csv(tableinfo, paste0(data.path, 'tableinfo.csv'), row.names = F)
 
 surv2 <- group_by(surv, gensp) %>%
   mutate(mean = mean(ptcoeff, na.rm=T),
@@ -1240,9 +1236,8 @@ save.image(paste0(save.path, 'survival model_temp.RData'), compress=T)
 
 ## Recruitment data manipulation----
 # *Clear workspace to start 
-rm(list = ls())
 # read in data
-spptable <- na.omit(read.csv(paste0(data.path, 'spptable.new.csv'))[,c(1,6)])
+spptable <- na.omit(read.csv(paste0(data.path, 'spptable.csv'))[,c(1,6)])
 names(spptable)[2] <- "gensp"
 ## subset for debugging
 
@@ -1256,7 +1251,7 @@ swb_axes_p <- read.csv(paste0(data.path, 'swb_axes_p.csv'))
 swb_axes_p <- merge(swb_axes_p, spptable, by="gensp")
 growswbs <- read.csv(paste0(data.path, 'growswbs_temp.csv'))
 survswbs <- read.csv(paste0(data.path, 'survswbs_temp.csv'))
-recruits <- dplyr::select(read.csv(paste0(data.path, 'recruits.new.csv')), -spid)
+recruits <- dplyr::select(read.csv(paste0(data.path, 'recruits.csv')), -spid)
 tableinfo <- read.csv(paste0(data.path, 'tableinfo.csv'))
 
 recruits <- merge(recruits, spptable)
@@ -1590,7 +1585,7 @@ save.image(paste0(save.path, 'repro model_temp.RData'), compress=T)
 recswbs <- read.csv(paste0(data.path, 'recswbs_temp.csv'))
 growswbs <- read.csv(paste0(data.path, 'growswbs_temp.csv'))
 survswbs <- read.csv(paste0(data.path, 'survswbs_temp.csv'))
-spptable <- na.omit(read.csv(paste0(data.path, 'spptable.new.csv'))[,c(1,2)])
+spptable <- na.omit(read.csv(paste0(data.path, 'spptable.csv'))[,c(1,2)])
 names(spptable)[2] <- "gensp"
 maxminopt <- read.csv(paste0(data.path, 'distromaxminopt_swb.csv')) %>%
   rename(dry_swb_p = min_swb_p, wet_swb_p = max_swb_p)
