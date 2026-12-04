@@ -2,6 +2,8 @@
 
 Do tree species occur most often in the places where they actually grow, survive, and reproduce best? This project uses U.S. Forest Service inventory data from California, Oregon, and Washington to compare where ~60 western tree species are **found** with where they **perform** best along a soil-water-balance (drought) gradient, and asks whether species' functional traits explain the gaps.
 
+![Distribution-performance mismatch: the gap along a soil water balance gradient between where a species is most likely to occur (red) and where it performs best (black), and the performance cost of that gap](images/mismatch-concept.png)
+
 **Finding:** distributions and performance were often mismatched, and functional traits helped explain which species showed larger mismatches.
 
 Published as: Bohner, T. & Diez, J. (2020). Extensive mismatches between species distributions and performance depend on functional traits. *Ecology Letters* 23(1): 33–44. [doi:10.1111/ele.13396](https://doi.org/10.1111/ele.13396)
